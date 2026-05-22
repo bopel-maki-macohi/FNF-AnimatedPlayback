@@ -7,9 +7,14 @@ class PlayState extends MusicBeatState
 		super.create();
 
 		song = new Song('dadbattle');
-		song.audio.play();
 
+		song.audio.onComplete = function()
+		{
+			Sys.exit(0);
+		}
 		conductor.bpm = 100;
+
+		song.audio.play();
 	}
 
 	override public function update(elapsed:Float)
@@ -18,5 +23,7 @@ class PlayState extends MusicBeatState
 
 		conductor.time += elapsed * 1000;
 		conductor.update();
+
+		song.update();
 	}
 }
